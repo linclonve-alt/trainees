@@ -97,9 +97,40 @@ main:has(#vp){padding:0}
 #stage .fab.ai{left:133px;bottom:6px}
 #stage .fab.pen{right:6px;top:630px;width:46px;height:46px;border-radius:50%;color:#000;font-size:22px}
 #stage .fab.help{right:6px;bottom:10px;width:34px;height:34px;border-radius:50%;color:#000;font-size:18px;font-weight:600;border:2px solid #222;box-shadow:none}
+.tkp{flex:1;min-height:0;overflow:auto;background:#f6f8fb}
+.tkw{max-width:1100px;margin:0 auto;padding:18px 20px 40px;font-size:14px}
+.tkh{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:14px}
+.tkh h2{margin:0;font-size:22px}.tkh p{margin:2px 0 0;color:var(--mut);font-size:13.5px}
+.tks{display:flex;gap:10px}.tks span{background:#fff;border:1px solid var(--bd);border-radius:8px;padding:6px 12px;font-size:13px}.tks b{font-size:17px;margin-right:3px}
+.up{display:flex;justify-content:space-between;align-items:center;gap:14px;background:#fff;border:2px dashed #b6c2d6;border-radius:12px;padding:18px 20px;transition:.15s}
+.up.ov{border-color:var(--pri);background:var(--bar)}.up p{margin:2px 0 0;color:var(--mut);font-size:13px}
+.stg{display:flex;flex-wrap:wrap;gap:6px;align-items:center;background:#fff;border:1px solid var(--bd);border-radius:10px;padding:10px 12px;margin-top:10px;font-size:13px}
+.chip{display:inline-flex;align-items:center;gap:6px;background:var(--bar);border-radius:999px;padding:2px 10px 2px 3px}.chip i{font-style:normal;background:var(--pri);color:#fff;border-radius:999px;min-width:20px;height:20px;display:inline-grid;place-items:center;font-size:11px;padding:0 5px}
+.upa{display:flex;align-items:center;gap:12px;margin:10px 0 18px;font-size:13px;color:var(--mut)}
+.bk{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:#fff;border:1px solid var(--bd);border-bottom:0;border-radius:10px 10px 0 0;padding:10px 14px}.bk .sp{flex:1}.bk label{display:flex;gap:6px;align-items:center;cursor:pointer}
+.tbw{background:#fff;border:1px solid var(--bd);border-radius:0 0 10px 10px;overflow-x:auto}
+.tt{width:100%;font-size:14px}.tt th{background:#f3f5f9;padding:9px 12px;font-size:12px;text-transform:uppercase;letter-spacing:.04em;position:sticky;top:0}.tt td{padding:10px 12px;vertical-align:middle}
+.tt tr.miss{background:#fff6f4}.tt .tn{font-weight:700;font-size:16px;width:44px}.tt .ac{text-align:right;white-space:nowrap}
+.tt .th{width:84px}.tt .th img{display:block;width:100%;height:auto;border-radius:6px;border:1px solid var(--bd)}.tt .th.r{width:64px}
+.pill{display:inline-block;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:600}.pill.ok{background:#e3f5ee;color:var(--ok)}.pill.bad{background:#fde8e4;color:var(--bad)}.pill.warn{background:#fff1d6;color:#9a6200}
+.btn.dng{color:var(--bad)}
+.pkm{position:fixed;inset:0;background:#0b1220aa;display:flex;align-items:center;justify-content:center;z-index:100;padding:16px}
+.pkb{background:#fff;border-radius:14px;width:min(920px,100%);max-height:92vh;display:flex;flex-direction:column;box-shadow:0 20px 60px #0006;font-size:14px}
+.pkh{display:flex;justify-content:space-between;gap:12px;padding:16px 20px;border-bottom:1px solid var(--bd)}.pkh h2{margin:0;font-size:19px}.pkh p{margin:2px 0 0;color:var(--mut)}
+.pkx{border:0;background:none;font-size:30px;line-height:1;cursor:pointer;color:var(--mut)}
+.pkc{display:flex;gap:20px;padding:16px 20px;overflow:auto;flex:1;min-height:0}
+.pkc aside{flex:0 0 150px}.pkl{font-size:12px;color:var(--mut);text-transform:uppercase;letter-spacing:.04em;margin-bottom:6px}.pko img{width:100%;border-radius:8px;border:1px solid var(--bd);display:block}
+.pkc section{flex:1;min-width:0}
+.pkg{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.pkr{font:inherit;background:#fff;border:2px solid var(--bd);border-radius:10px;padding:8px;cursor:pointer;display:flex;flex-direction:column;gap:6px;align-items:center;transition:.12s}
+.pkr:hover{border-color:var(--pri);box-shadow:0 4px 14px #0b5cff33;transform:translateY(-2px)}.pkr.cur{border-color:var(--pri);background:var(--bar)}
+.pkr img{width:100%;height:190px;object-fit:contain;background:#f3f5f9;border-radius:6px}.pkr span{font-weight:600;font-size:13px}
+.pku{margin-top:16px;padding:12px 14px;background:#f6f8fb;border-radius:10px;display:flex;flex-direction:column;gap:6px}.pku span{color:var(--mut);font-size:13px}
+.pkf{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 20px;border-top:1px solid var(--bd)}
+@media(max-width:640px){.pkc{flex-direction:column}.pkc aside{flex:none;width:120px}.up{flex-direction:column;align-items:stretch}}
 </style></head><body>
 <header><b>LiveGen Review · Training</b>
-<div class="tabs"><button id="tT" class="on">Training</button><button id="tD" class="hide">Dashboard</button></div>
+<div class="tabs"><button id="tT" class="on">Training</button><button id="tD" class="hide">Dashboard</button><button id="tK" class="hide">Tasks</button></div>
 <span class="mut" id="who"></span></header>
 <main id="app"></main>
 <script type="module">
@@ -140,12 +171,12 @@ async function init(){
  try{const fa=initializeApp(firebaseConfig),f=getFirestore(fa);
   db={collection:n=>({doc:id=>({set:(d,m)=>setDoc(doc(f,n,id),d,m?{merge:true}:{}),delete:()=>deleteDoc(doc(f,n,id))}),onSnapshot:(ok,er)=>onSnapshot(collection(f,n),ok,er),get:()=>getDocs(collection(f,n))})}}catch(e){console.error(e)}
  try{uid=localStorage.getItem('lg_uid');if(!uid){uid='u'+Math.random().toString(36).slice(2)+Date.now().toString(36);localStorage.setItem('lg_uid',uid)}}catch(e){uid='u'+Math.random().toString(36).slice(2)}
- $('#tD').classList.remove('hide');
- $('#tT').onclick=()=>show('T');$('#tD').onclick=()=>show('D');show('T');
+ $('#tD').classList.remove('hide');$('#tK').classList.remove('hide');
+ $('#tT').onclick=()=>show('T');$('#tD').onclick=()=>show('D');$('#tK').onclick=()=>show('K');show('T');
  document.addEventListener('keydown',e=>{if(e.key=='Escape'&&st.mode&&$('#out')){st.mode=null;renderTask()}});
 }
-function show(v){$('#tT').classList.toggle('on',v=='T');$('#tD').classList.toggle('on',v=='D');
- if(v=='T'){unsub.forEach(f=>f());unsub=[];clearInterval(tick);st.started&&st.i<TASKS.length?renderTask():welcome()}else dash();}
+function show(v){$('#tT').classList.toggle('on',v=='T');$('#tD').classList.toggle('on',v=='D');$('#tK').classList.toggle('on',v=='K');
+ if(v=='T'){unsub.forEach(f=>f());unsub=[];clearInterval(tick);st.started&&st.i<TASKS.length?renderTask():welcome()}else dash(v);}
 function welcome(){app.innerHTML=`<div class="center"><h2>Join training</h2><p class="mut">Enter your name and the room code from your trainer.</p><p><input type="text" id="nm" placeholder="Your name" maxlength="40" value="${esc(name)}"></p><p><input type="text" id="rm" placeholder="Room code" maxlength="20" value="${esc(room)}" style="text-transform:uppercase"></p><p id="werr" class="bad"></p><button class="btn pri" id="go">Join and start</button>${db?'':'<p class="bad">Shared storage unavailable: results will not be saved.</p>'}</div>`;
  $('#go').onclick=()=>{const v=$('#nm').value.trim(),r=$('#rm').value.trim().toUpperCase();if(!v||!r){$('#werr').textContent='Name and room code are both required.';return}name=v;room=r;try{localStorage.setItem('lg_name',v);localStorage.setItem('lg_room',r)}catch(e){}st.i=0;st.done=[];startTask()}}
 const imgH=d=>'<img src="'+d+'" alt="Output" style="display:block">';
@@ -227,19 +258,20 @@ const taskNo=id=>allT().filter(hasRef).findIndex(t=>t.id==id)+1;
 const tById=id=>allT().find(t=>t.id==id);
 const refSrc=t=>t?(t.refImg||REFS[t.ref]):'';
 const shrink=(file,mw,mh)=>new Promise((ok,no)=>{const u=URL.createObjectURL(file),im=new Image();im.onload=()=>{const k=Math.min(1,mw/im.width,mh/im.height),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);ok(c.toDataURL('image/jpeg',.85))};im.onerror=no;im.src=u});
-function dash(){
- if(!unlocked){app.innerHTML='<div class="center"><h3>Trainer dashboard</h3><p><input type="password" id="pw" placeholder="Password"></p><p id="perr" class="bad"></p><button class="btn pri" id="pgo">Unlock</button></div>';const go=()=>{if($('#pw').value=="makruebeth"){unlocked=true;try{sessionStorage.setItem('lg_ok','1')}catch(e){}dash()}else $('#perr').textContent='Wrong password'};$('#pgo').onclick=go;$('#pw').onkeydown=e=>{if(e.key=='Enter')go()};return}
+function dash(view){view=view||'D';
+ if(!unlocked){app.innerHTML='<div class="center"><h3>Trainer dashboard</h3><p><input type="password" id="pw" placeholder="Password"></p><p id="perr" class="bad"></p><button class="btn pri" id="pgo">Unlock</button></div>';const go=()=>{if($('#pw').value=="makruebeth"){unlocked=true;try{sessionStorage.setItem('lg_ok','1')}catch(e){}dash(view)}else $('#perr').textContent='Wrong password'};$('#pgo').onclick=go;$('#pw').onkeydown=e=>{if(e.key=='Enter')go()};return}
  if(!db){app.innerHTML='<p class="bad">Shared storage unavailable.</p>';return}
  unsub.forEach(f=>f());unsub=[];clearInterval(tick);
- app.innerHTML='<div class="dg"><div><div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:6px"><b><span style="color:var(--ok)">&#9679;</span> Live</b><label>Room <select id="roomsel"></select></label></div><div id="lb"></div></div><div><div id="rv"></div><details style="margin-top:10px"><summary><b>Tasks &amp; add task</b></summary><div id="tk"></div></details></div></div>';
+ if(view=='K'){app.innerHTML='<div id="tk" class="tkp"></div>';const Lt=db.collection("tasks").onSnapshot(sn=>{dbT=sn.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>a.at-b.at||(a.id<b.id?-1:1));drawTK()},e=>{$('#tk').innerHTML='<p class="bad">Firestore error: '+esc(e.message)+'</p>'});unsub.push(Lt);return}
+ app.innerHTML='<div class="dg"><div><div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:6px"><b><span style="color:var(--ok)">&#9679;</span> Live</b><label>Room <select id="roomsel"></select></label></div><div id="lb"></div></div><div><div id="rv"></div></div></div>';
  $('#roomsel').onchange=e=>{roomSel=e.target.value;pick='';drawLB();drawRV()};
  const L=(c,fn,r)=>unsub.push(db.collection(c).onSnapshot(s=>{fn(s);r()},e=>{const x=$('#lb');if(x)x.innerHTML='<p class="bad">Firestore error ('+c+'): '+esc(e.message)+'</p>'}));
  const rd=()=>{drawLB();drawRV()};
  L("subs",s=>{subs=s.docs.map(d=>({id:d.id,...d.data()}))},rd);
  L("reviews",s=>{revs={};s.docs.forEach(d=>revs[d.id]=d.data())},rd);
  L("players",s=>{players=s.docs.map(d=>d.data())},rd);
- L("tasks",s=>{dbT=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>a.at-b.at||(a.id<b.id?-1:1))},()=>{drawTK();drawLB()});
- tick=setInterval(drawLB,10000);drawTK();}
+ L("tasks",s=>{dbT=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>a.at-b.at||(a.id<b.id?-1:1))},drawLB);
+ tick=setInterval(drawLB,10000);}
 function drawLB(){
  const sel=$('#roomsel');if(!sel)return;
  const rs=[...new Set(players.map(p=>p.room).concat(subs.map(r=>r.room)).filter(Boolean))].sort();
@@ -274,34 +306,44 @@ function view(r){const t=tById(r.tid),m=document.createElement('div');m.classNam
  document.body.appendChild(m);const o=m.querySelector('#vo');
  (r.boxes||[]).forEach((b,k)=>{const d=document.createElement('div');d.className='box';d.innerHTML='<span class="bn">'+(k+1)+'</span>';d.style.cssText=`left:${b.x*100}%;top:${b.y*100}%;width:${b.w*100}%;height:${b.h*100}%`;o.appendChild(d)});
  m.onclick=e=>{if(e.target==m||e.target.id=='cl')m.remove()}}
-function pickRef(t){const m=document.createElement('div');m.className='modal';
- m.innerHTML=`<div style="max-width:760px"><h3>Reference for Task ${taskNo(t.id)||allT().indexOf(t)+1}</h3><div style="display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap"><div><div class="mut">Uploaded output</div><div class="img" style="width:120px">${t.out}</div></div><div style="flex:1;min-width:260px"><div class="mut">Click a reference to use it</div><div style="display:flex;gap:8px;flex-wrap:wrap">${REFS.map((x,i)=>`<div data-r="${i}" style="cursor:pointer;text-align:center;border:2px solid ${t.ref==i&&!t.refImg?'var(--pri)':'var(--bd)'};border-radius:8px;padding:4px"><img src="${x}" style="height:110px;display:block"><span class="mut">Ref ${i+1}</span></div>`).join('')}</div><p><span class="mut">or upload your own:</span> <input type="file" id="mr" accept="image/*"></p></div></div><p><span id="mmsg" class="mut"></span> <button class="btn" id="mcl">Close</button></p></div>`;
+let staged=[],tkMsg='',selT=new Set(),over=false;
+const natCmp=(a,b)=>a.name.localeCompare(b.name,undefined,{numeric:true,sensitivity:'base'});
+function pickRef(ids){const T_=allT(),ts=ids.map(id=>T_.find(t=>t.id==id)).filter(Boolean);if(!ts.length)return;
+ const one=ts.length==1?ts[0]:null,cur=one&&!one.refImg?one.ref:-1,m=document.createElement('div');m.className='pkm';
+ m.innerHTML=`<div class="pkb" role="dialog" aria-modal="true"><div class="pkh"><div><h2>Select reference image</h2><p>${one?`Task ${taskNo(one.id)||'–'}`:`Applying to ${ts.length} selected tasks`}. Click a reference to apply it.</p></div><button class="pkx" id="mcl" aria-label="Close">&times;</button></div>
+ <div class="pkc">${one?`<aside><div class="pkl">Output image</div><div class="pko">${one.out}</div></aside>`:''}<section><div class="pkg">${REFS.map((x,i)=>`<button class="pkr${cur==i?' cur':''}" data-r="${i}"><img src="${x}" alt="Reference ${i+1}"><span>Reference ${i+1}${cur==i?' · current':''}</span></button>`).join('')}</div>
+ <div class="pku"><b>Use your own reference</b><span>Upload an image just for ${one?'this task':'these tasks'}.</span><input type="file" id="mr" accept="image/*"></div></section></div>
+ <div class="pkf"><span id="mmsg"></span><button class="btn" id="mcl2">Cancel</button></div></div>`;
  document.body.appendChild(m);
- const save=async d=>{try{$('#mmsg').textContent='Saving…';await db.collection("tasks").doc(t.id).set(d,true);m.remove()}catch(e){$('#mmsg').textContent='Failed: '+(e.message||e)}};
+ const close=()=>{m.remove();document.removeEventListener('keydown',esc_)},esc_=e=>{if(e.key=='Escape')close()};document.addEventListener('keydown',esc_);
+ const save=async d=>{const mg=$('#mmsg');try{mg.textContent='Saving…';await Promise.all(ts.map(t=>db.collection("tasks").doc(t.id).set(d,true)));selT.clear();close()}catch(e){mg.className='bad';mg.textContent='Failed: '+(e.message||e)}};
  m.querySelectorAll('[data-r]').forEach(e=>e.onclick=()=>save({refIdx:+e.dataset.r,refImg:null}));
  $('#mr').onchange=async e=>{const f=e.target.files[0];if(f)save({refImg:await shrink(f,400,800),refIdx:null})};
- m.onclick=e=>{if(e.target==m||e.target.id=='mcl')m.remove()}}
-let staged=[],tkMsg='';
-const natCmp=(a,b)=>a.name.localeCompare(b.name,undefined,{numeric:true,sensitivity:'base'});
+ m.onclick=e=>{if(e.target==m||e.target.id=='mcl'||e.target.id=='mcl2')close()}}
 function drawTK(){const el=$('#tk');if(!el)return;
- const T_=allT(),miss=T_.filter(t=>!hasRef(t)).length;let n=0;
- el.innerHTML=`<h3 style="margin-top:6px">Upload tasks</h3>
- <p class="mut">1. Select one or many output images. They are uploaded in file-name order (1, 2, 10 sorts as 1, 2, 10) and trainees see them in exactly this order, never shuffled. Later uploads go after earlier ones.</p>
- <input type="file" id="fo" accept="image/*" multiple>
- <div id="stg" class="mut" style="margin:6px 0"></div>
- <p><button class="btn pri" id="addT" disabled>Upload</button> <span id="tmsg" class="mut">${esc(tkMsg)}</span></p>
- <h3 style="margin-top:18px">Tasks (${T_.length})${miss?` <span class="bad">· ${miss} need a reference (hidden from trainees until set)</span>`:''}</h3>
- <p class="mut">2. Click <b>Choose reference</b> on a task to pick its reference image.</p>
- <div style="display:flex;gap:12px;flex-wrap:wrap">${T_.map(t=>{const ok=hasRef(t),no=ok?++n:'–';return `<div class="card" style="min-width:0;${ok?'':'outline:2px solid var(--bad)'}"><div style="display:flex;gap:6px;align-items:flex-start"><div style="width:70px">${t.out}</div>${ok?`<img src="${refSrc(t)}" style="width:50px">`:'<div class="bad" style="width:50px;font-size:11px">No ref</div>'}</div><div class="mut"><b>Task ${no}</b></div><div style="display:flex;gap:6px;margin-top:4px"><button class="btn" data-pr="${esc(t.id)}">${ok?'Change ref':'Choose reference'}</button>${t.id[0]=='b'?'':`<button class="btn" data-dt="${esc(t.id)}">Delete</button>`}</div></div>`}).join('')||'<span class="mut">No tasks yet.</span>'}</div>`;
- document.querySelectorAll('[data-pr]').forEach(b=>b.onclick=()=>pickRef(T_.find(t=>t.id==b.dataset.pr)));
+ const T_=allT(),ids=new Set(T_.map(t=>t.id));selT.forEach(i=>{if(!ids.has(i))selT.delete(i)});
+ const miss=T_.filter(t=>!hasRef(t)).length;let n=0;
+ const rows=T_.map(t=>{const ok=hasRef(t),no=ok?++n:'–',ck=selT.has(t.id);return `<tr class="${ok?'':'miss'}"><td><input type="checkbox" data-ck="${esc(t.id)}" ${ck?'checked':''} aria-label="Select task"></td><td class="tn">${no}</td><td><div class="th">${t.out}</div></td><td>${ok?`<div class="th r"><img src="${refSrc(t)}" alt="Reference"></div>`:'<span class="pill bad">No reference</span>'}</td><td>${ok?'<span class="pill ok">Ready</span>':'<span class="pill warn">Hidden from trainees</span>'}</td><td class="ac"><button class="btn ${ok?'':'pri'}" data-pr="${esc(t.id)}">${ok?'Change reference':'Select reference'}</button> ${t.id[0]=='b'?'':`<button class="btn dng" data-dt="${esc(t.id)}">Delete</button>`}</td></tr>`}).join('');
+ el.innerHTML=`<div class="tkw"><div class="tkh"><div><h2>Tasks</h2><p>Trainees see tasks in exactly this order. Upload outputs first, then select a reference for each.</p></div><div class="tks"><span><b>${T_.length}</b> total</span><span class="ok"><b>${T_.length-miss}</b> ready</span><span class="${miss?'bad':'mut'}"><b>${miss}</b> need reference</span></div></div>
+ <div class="up ${over?'ov':''}" id="dz"><div><b>Upload output images</b><p>Drag and drop images here, or choose files. Multiple files upload in file-name order (1, 2, 10…).</p></div><div><input type="file" id="fo" accept="image/*" multiple hidden><button class="btn" id="fb">Choose files</button></div></div>
+ <div id="stg" class="stg ${staged.length?'':'hide'}"></div><div class="upa"><button class="btn pri" id="addT" disabled>Upload</button><span id="tmsg">${esc(tkMsg)}</span></div>
+ <div class="bk ${selT.size?'':'idle'}"><label><input type="checkbox" id="all" ${T_.length&&selT.size==T_.length?'checked':''}> Select all</label><button class="btn" id="selmiss" ${miss?'':'disabled'}>Select tasks without reference (${miss})</button><span class="sp"></span><span class="mut">${selT.size} selected</span><button class="btn pri" id="bulk" ${selT.size?'':'disabled'}>Set reference for selected</button></div>
+ <div class="tbw"><table class="tt"><thead><tr><th></th><th>#</th><th>Output</th><th>Reference</th><th>Status</th><th></th></tr></thead><tbody>${rows||'<tr><td colspan="6" class="mut" style="padding:28px;text-align:center">No tasks yet. Upload output images above to begin.</td></tr>'}</tbody></table></div></div>`;
+ document.querySelectorAll('[data-pr]').forEach(b=>b.onclick=()=>pickRef([b.dataset.pr]));
+ document.querySelectorAll('[data-ck]').forEach(c=>c.onchange=()=>{c.checked?selT.add(c.dataset.ck):selT.delete(c.dataset.ck);drawTK()});
+ $('#all').onchange=e=>{selT.clear();if(e.target.checked)T_.forEach(t=>selT.add(t.id));drawTK()};
+ $('#selmiss').onclick=()=>{selT.clear();T_.filter(t=>!hasRef(t)).forEach(t=>selT.add(t.id));drawTK()};
+ $('#bulk').onclick=()=>pickRef([...selT]);
  document.querySelectorAll('[data-dt]').forEach(b=>b.onclick=()=>{if(b.dataset.c){db.collection("tasks").doc(b.dataset.dt).delete()}else{b.dataset.c=1;b.textContent='Click again to confirm';setTimeout(()=>{b.dataset.c='';b.textContent='Delete'},3000)}});
- const stg=$('#stg'),btn=$('#addT'),msg=$('#tmsg');
- const showStaged=()=>{stg.innerHTML=staged.length?'Will upload in this order: '+staged.map((f,i)=>`<b>${i+1}.</b> ${esc(f.name)}`).join(' &nbsp; '):'';btn.disabled=!staged.length};
- $('#fo').onchange=e=>{staged=[...e.target.files].sort(natCmp);showStaged()};
+ const stg=$('#stg'),btn=$('#addT'),dz=$('#dz');
+ const showStaged=()=>{stg.classList.toggle('hide',!staged.length);stg.innerHTML='<b>Upload order:</b> '+staged.map((f,i)=>`<span class="chip"><i>${i+1}</i>${esc(f.name)}</span>`).join('');btn.disabled=!staged.length;btn.textContent=staged.length?'Upload '+staged.length+' image'+(staged.length>1?'s':''):'Upload'};
+ const take=fl=>{staged=[...fl].filter(f=>/^image\//.test(f.type)).sort(natCmp);showStaged()};
+ $('#fb').onclick=()=>$('#fo').click();$('#fo').onchange=e=>take(e.target.files);
+ dz.ondragover=e=>{e.preventDefault();dz.classList.add('ov')};dz.ondragleave=()=>dz.classList.remove('ov');dz.ondrop=e=>{e.preventDefault();dz.classList.remove('ov');take(e.dataTransfer.files)};
  showStaged();
  btn.onclick=async()=>{if(!staged.length)return;btn.disabled=true;const base=Date.now(),files=staged;let done=0;
-  try{for(let i=0;i<files.length;i++){tkMsg='Uploading '+(i+1)+' / '+files.length+'…';{const mm=$('#tmsg');if(mm)mm.textContent=tkMsg}const d={outImg:await shrink(files[i],480,960),at:base+i};await db.collection("tasks").doc("t"+d.at).set(d);done++}
-   staged=[];tkMsg='Uploaded '+done+'. Now choose a reference for each below.';const mm=$('#tmsg');if(mm)mm.textContent=tkMsg}
-  catch(e){tkMsg='Failed after '+done+' upload(s): '+(e.message||e);const mm=$('#tmsg');if(mm)mm.textContent=tkMsg;const bb=$('#addT');if(bb)bb.disabled=false;return;msg.textContent='Failed after '+done+' upload(s): '+(e.message||e);btn.disabled=false}};}
+  try{for(let i=0;i<files.length;i++){tkMsg='Uploading '+(i+1)+' of '+files.length+'…';const mm=$('#tmsg');if(mm)mm.textContent=tkMsg;const d={outImg:await shrink(files[i],480,960),at:base+i};await db.collection("tasks").doc("t"+d.at).set(d);done++}
+   staged=[];tkMsg='Uploaded '+done+' image'+(done>1?'s':'')+'. Now select a reference for each task below.';drawTK()}
+  catch(e){tkMsg='Failed after '+done+' upload(s): '+(e.message||e);const mm=$('#tmsg');if(mm)mm.textContent=tkMsg;const bb=$('#addT');if(bb)bb.disabled=false}};}
 init();
 </script></body></html>
