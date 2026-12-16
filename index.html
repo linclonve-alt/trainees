@@ -184,8 +184,12 @@ const mk=d=>({id:d.id,ref:d.refIdx,refImg:d.refImg,out:imgH(d.outImg),at:d.at});
 const hasRef=t=>!!(t.refImg||(t.ref!=null&&REFS[t.ref]));
 async function loadTasks(){TASKS=BASE.slice();if(!db)return;try{const q=await db.collection("tasks").get();q.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>a.at-b.at||(a.id<b.id?-1:1)).map(mk).filter(hasRef).forEach(t=>TASKS.push(t))}catch(e){}}
 function ping(fin){if(!db||!room)return;db.collection("players").doc(room+"_"+uid).set({room,uid,name,done:st.done.length,total:TASKS.length,fin:!!fin,seen:Date.now(),joined}).catch(()=>{})}
-async function startTask(){if(st.i==0){await loadTasks();st.order=TASKS.map((_,k)=>k); // fixed upload order (1,2,3...) to match the answer key
-  st.started=true}if(st.i>=TASKS.length)return finish();ping();if(!hb)hb=setInterval(()=>ping(st.i>=TASKS.length),15000);st.j=st.s=null;st.c=CATS[0];st.boxes=[];st.sel=-1;st.mode=null;st.t0=Date.now();renderTask()}
+const who=r=>[r.uid,r.room,String(r.name).toLowerCase(),r.tid].join('|');
+const firstOnly=a=>{const m=new Map();a.slice().sort((x,y)=>x.at-y.at).forEach(r=>{if(!m.has(who(r)))m.set(who(r),r)});return[...m.values()]};
+async function loadDone(){if(!db)return[];const q=await db.collection("subs").get(),n=name.toLowerCase();return firstOnly(q.docs.map(d=>d.data()).filter(r=>r.uid==uid&&r.room==room&&String(r.name).toLowerCase()==n))}
+const skipDone=()=>{while(st.i<TASKS.length&&st.done.some(r=>r.tid==TASKS[st.i].id))st.i++};
+async function startTask(){if(st.i==0){await loadTasks();try{const d=await loadDone();st.done=d.filter(r=>TASKS.some(t=>t.id==r.tid))}catch(e){app.innerHTML='<div class="center"><p class="bad">Could not load your progress. Check your connection.</p><button class="btn pri" id="retry">Try again</button></div>';$('#retry').onclick=()=>startTask();return}st.order=TASKS.map((_,k)=>k); // fixed upload order (1,2,3...) to match the answer key
+  st.started=true}skipDone();if(st.i>=TASKS.length)return finish();ping();if(!hb)hb=setInterval(()=>ping(st.i>=TASKS.length),15000);st.j=st.s=null;st.c=CATS[0];st.boxes=[];st.sel=-1;st.mode=null;st.t0=Date.now();renderTask()}
 
 function fit(){const v=$('#vp'),g=$('#stage');if(!v||!g)return;const k=Math.min(v.clientWidth/1568,v.clientHeight/759);g.style.transform='scale('+k+')';g.style.left=Math.max(0,(v.clientWidth-1568*k)/2)+'px'}
 window.addEventListener('resize',fit);
@@ -244,11 +248,10 @@ function bindDraw(){const o=$('#out');let a=null,d=null;
 async function submit(){
  const ms=Date.now()-st.t0,rec={uid,name,tid:T().id,room,ms,j:st.j,s:st.s||null,c:st.s=="Yes"?(st.boxes[0]?.tag||null):null,boxes:st.boxes,at:Date.now()};
  $('#sub').disabled=true;
- if(db){try{await db.collection("subs").doc(uid+"_"+st.i+"_"+rec.at).set(rec)}catch(e){alert("Save failed: "+(e.message||e))}}
+ if(db){try{await db.collection("subs").doc([uid,room,name.toLowerCase(),rec.tid].map(encodeURIComponent).join("_")).set(rec)}catch(e){alert("Save failed: "+(e.message||e));$('#sub').disabled=false;return}}
  st.done.push(rec);st.i++;startTask()}
 function finish(){ping(true);const avg=st.done.reduce((a,r)=>a+r.ms,0)/st.done.length;
- app.innerHTML=`<div class="center"><h2>Training complete</h2><p>You finished ${st.done.length} tasks. Average handling time: <b>${(avg/1000).toFixed(1)}s</b>.</p><p class="mut">Your trainer will review your answers.</p><button class="btn" id="again">Practice again</button></div>`;
- $('#again').onclick=()=>{st.i=0;st.done=[];startTask()}}
+ app.innerHTML=`<div class="center"><h2>Training complete</h2><p>You finished ${st.done.length} tasks. Average handling time: <b>${(avg/1000).toFixed(1)}s</b>.</p><p class="mut">Your trainer will review your answers.</p></div>`;}
 
 // ---------- Dashboard ----------
 let unlocked=(()=>{try{return sessionStorage.getItem('lg_ok')=='1'}catch(e){return false}})(),unsub=[],subs=[],revs={},players=[],dbT=[],pick='',roomSel='',tick=null;
@@ -267,7 +270,7 @@ function dash(view){view=view||'D';
  $('#roomsel').onchange=e=>{roomSel=e.target.value;pick='';drawLB();drawRV()};
  const L=(c,fn,r)=>unsub.push(db.collection(c).onSnapshot(s=>{fn(s);r()},e=>{const x=$('#lb');if(x)x.innerHTML='<p class="bad">Firestore error ('+c+'): '+esc(e.message)+'</p>'}));
  const rd=()=>{drawLB();drawRV()};
- L("subs",s=>{subs=s.docs.map(d=>({id:d.id,...d.data()}))},rd);
+ L("subs",s=>{subs=firstOnly(s.docs.map(d=>({id:d.id,...d.data()})))},rd);
  L("reviews",s=>{revs={};s.docs.forEach(d=>revs[d.id]=d.data())},rd);
  L("players",s=>{players=s.docs.map(d=>d.data())},rd);
  L("tasks",s=>{dbT=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>a.at-b.at||(a.id<b.id?-1:1))},drawLB);
